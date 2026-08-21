@@ -449,3 +449,22 @@
 
 </body>
 </html>
+<script>
+  function showMessage(page) {
+    alert("Minvak " + page + " is coming soon!");
+  }
+
+  document.querySelectorAll("aside a").forEach(link => {
+    link.addEventListener("click", function(event) {
+      event.preventDefault();
+
+      const name = this.textContent.trim();
+
+      if (name.includes("Home")) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showMessage(name);
+      }
+    });
+  });
+</script>
