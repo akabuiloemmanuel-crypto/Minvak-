@@ -1,270 +1,834 @@
+                
+    
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Minvak</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+
+  <title>Minvak — Everything. Together.</title>
 
   <style>
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    :root {
+      --bg: #07070a;
+      --panel: #101116;
+      --panel2: #171820;
+      --text: #ffffff;
+      --muted: #a4a7b3;
+      --line: rgba(255,255,255,.09);
+      --accent: #7c5cff;
+      --accent2: #00d4ff;
+      --danger: #ff3b6b;
+      --success: #21d07a;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background: #0f0f0f;
-      color: white;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(124,92,255,.18), transparent 35%),
+        radial-gradient(circle at 90% 10%, rgba(0,212,255,.10), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      overflow-x: hidden;
     }
 
-    header {
-      height: 65px;
-      background: #181818;
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* TOP BAR */
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      z-index: 1000;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 1px solid #292929;
+      gap: 24px;
+      padding: 0 28px;
+      background: rgba(7,7,10,.82);
+      backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--line);
     }
 
     .logo {
-      font-size: 26px;
-      font-weight: bold;
-      color: #ff3030;
-      letter-spacing: 1px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      background: linear-gradient(90deg, #fff, #9d8aff, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .search {
-      width: 45%;
-      display: flex;
+      flex: 1;
+      max-width: 650px;
+      margin: auto;
+      position: relative;
     }
 
     .search input {
       width: 100%;
-      padding: 11px 18px;
-      border-radius: 25px 0 0 25px;
-      border: 1px solid #444;
+      height: 44px;
+      padding: 0 48px 0 18px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
       outline: none;
-      background: #121212;
+      background: rgba(255,255,255,.06);
       color: white;
-      font-size: 15px;
     }
 
-    .search button {
-      padding: 0 20px;
-      border: 1px solid #444;
-      background: #292929;
-      color: white;
-      border-radius: 0 25px 25px 0;
-      cursor: pointer;
+    .search input:focus {
+      border-color: rgba(124,92,255,.7);
+      box-shadow: 0 0 0 4px rgba(124,92,255,.10);
     }
 
-    .search button:hover {
-      background: #3a3a3a;
+    .search span {
+      position: absolute;
+      right: 17px;
+      top: 12px;
+      color: var(--muted);
     }
 
-    .profile {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #ff3030;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-    }
-
-    .layout {
-      display: flex;
-    }
-
-    aside {
-      width: 220px;
-      min-height: calc(100vh - 65px);
-      background: #181818;
-      padding: 20px 12px;
-      position: fixed;
-      left: 0;
-      top: 65px;
-    }
-
-    aside a {
-      display: block;
-      color: white;
-      text-decoration: none;
-      padding: 13px 15px;
-      margin-bottom: 6px;
-      border-radius: 10px;
-      transition: 0.2s;
-    }
-
-    aside a:hover,
-    aside a.active {
-      background: #303030;
-    }
-
-    main {
-      margin-left: 220px;
-      padding: 25px;
-      width: calc(100% - 220px);
-    }
-
-    .welcome {
-      margin-bottom: 25px;
-    }
-
-    .welcome h1 {
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-
-    .welcome p {
-      color: #aaa;
-    }
-
-    .categories {
+    .top-actions {
       display: flex;
       gap: 10px;
-      overflow-x: auto;
-      margin-bottom: 25px;
-      padding-bottom: 5px;
+      align-items: center;
     }
 
-    .category {
-      background: #272727;
-      padding: 9px 16px;
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: white;
+      background: rgba(255,255,255,.07);
+      transition: .25s;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(124,92,255,.25);
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #7c5cff, #00d4ff);
+      font-weight: 800;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 72px;
+      bottom: 0;
+      width: 235px;
+      padding: 22px 14px;
+      border-right: 1px solid var(--line);
+      background: rgba(7,7,10,.70);
+      backdrop-filter: blur(18px);
+      z-index: 900;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 13px 15px;
+      margin-bottom: 7px;
+      border-radius: 14px;
+      color: var(--muted);
+      background: transparent;
+      text-align: left;
+      transition: .25s;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: white;
+      background: linear-gradient(
+        90deg,
+        rgba(124,92,255,.22),
+        rgba(0,212,255,.06)
+      );
+    }
+
+    .nav-icon {
+      width: 25px;
+      text-align: center;
+      font-size: 19px;
+    }
+
+    .sidebar-title {
+      color: #666a77;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      margin: 25px 15px 10px;
+    }
+
+    /* MAIN */
+
+    main {
+      margin-left: 235px;
+      padding: 100px 30px 100px;
+      max-width: 1500px;
+    }
+
+    .page {
+      display: none;
+      animation: pageIn .35s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 360px;
+      padding: 45px;
+      border-radius: 30px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(120deg, rgba(124,92,255,.30), rgba(0,212,255,.08)),
+        rgba(255,255,255,.035);
+      border: 1px solid var(--line);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(124,92,255,.22);
+      filter: blur(70px);
+      right: -120px;
+      top: -150px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 13px;
       border-radius: 20px;
-      white-space: nowrap;
-      cursor: pointer;
+      background: rgba(255,255,255,.10);
+      font-size: 12px;
+      margin-bottom: 20px;
     }
 
-    .category:hover,
-    .category.selected {
-      background: white;
-      color: black;
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: .95;
+      letter-spacing: -4px;
+      margin-bottom: 20px;
     }
+
+    .hero h1 span {
+      background: linear-gradient(90deg,#8c6cff,#00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #c2c4cc;
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 620px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .primary {
+      padding: 13px 20px;
+      border-radius: 13px;
+      color: white;
+      background: linear-gradient(135deg,#7c5cff,#4e3aff);
+      box-shadow: 0 12px 35px rgba(124,92,255,.25);
+    }
+
+    .secondary {
+      padding: 13px 20px;
+      border-radius: 13px;
+      color: white;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+    }
+
+    /* SECTION */
+
+    .section {
+      margin-top: 35px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: 22px;
+    }
+
+    .section-head span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* VIDEO GRID */
 
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 25px 18px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
     }
 
     .video-card {
-      cursor: pointer;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--line);
+      transition: .3s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(124,92,255,.4);
+      box-shadow: 0 18px 45px rgba(0,0,0,.25);
     }
 
     .thumbnail {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #252525, #444);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 45px;
-      overflow: hidden;
+      height: 190px;
+      display: grid;
+      place-items: center;
       position: relative;
+      background:
+        linear-gradient(135deg, #24243b, #11121a);
+      font-size: 48px;
+    }
+
+    .thumbnail.one {
+      background: linear-gradient(135deg,#5d3fd3,#151525);
+    }
+
+    .thumbnail.two {
+      background: linear-gradient(135deg,#006f8a,#11121a);
+    }
+
+    .thumbnail.three {
+      background: linear-gradient(135deg,#9b3c72,#17101a);
+    }
+
+    .thumbnail.four {
+      background: linear-gradient(135deg,#a36321,#17120d);
     }
 
     .duration {
       position: absolute;
-      right: 8px;
-      bottom: 8px;
-      background: rgba(0,0,0,0.85);
-      padding: 4px 6px;
-      border-radius: 4px;
-      font-size: 12px;
+      right: 9px;
+      bottom: 9px;
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: rgba(0,0,0,.75);
+      font-size: 11px;
     }
 
     .video-info {
-      display: flex;
-      gap: 12px;
-      padding-top: 12px;
-    }
-
-    .channel-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #ff3030;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-weight: bold;
+      padding: 14px;
     }
 
     .video-title {
-      font-size: 16px;
-      font-weight: bold;
-      line-height: 1.35;
-      margin-bottom: 6px;
+      font-weight: 750;
+      line-height: 1.4;
+      margin-bottom: 8px;
     }
 
-    .channel,
-    .views {
-      color: #aaa;
+    .creator {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    /* SHORTS */
+
+    .shorts {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .short-card {
+      min-width: 165px;
+      height: 270px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(160deg,#4d2bb8,#111);
+      border: 1px solid var(--line);
+    }
+
+    .short-card:nth-child(2) {
+      background: linear-gradient(160deg,#008caa,#101010);
+    }
+
+    .short-card:nth-child(3) {
+      background: linear-gradient(160deg,#b83d6c,#111);
+    }
+
+    .short-card:nth-child(4) {
+      background: linear-gradient(160deg,#d87822,#111);
+    }
+
+    .short-card:nth-child(5) {
+      background: linear-gradient(160deg,#227a55,#111);
+    }
+
+    .short-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+
+    .short-label {
+      position: absolute;
+      bottom: 13px;
+      left: 13px;
+      right: 13px;
+      font-weight: 700;
       font-size: 13px;
-      margin-bottom: 4px;
     }
 
-    .video-card:hover .thumbnail {
-      transform: scale(1.01);
+    /* EXPLORE */
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      gap: 14px;
+    }
+
+    .category {
+      min-height: 115px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.045);
+      padding: 20px;
+      transition: .25s;
+    }
+
+    .category:hover {
+      transform: scale(1.03);
+      background: rgba(124,92,255,.12);
+    }
+
+    .category-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .category p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    /* MESSAGES */
+
+    .messages {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      min-height: 600px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(255,255,255,.025);
+    }
+
+    .conversation-list {
+      border-right: 1px solid var(--line);
+    }
+
+    .conversation {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 17px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .conversation:hover {
+      background: rgba(255,255,255,.05);
+    }
+
+    .message-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 25px;
+    }
+
+    .message-bubble {
+      max-width: 70%;
+      padding: 12px 15px;
+      border-radius: 17px;
+      margin: 7px 0;
+      background: rgba(255,255,255,.08);
+    }
+
+    .message-bubble.mine {
+      margin-left: auto;
+      background: linear-gradient(135deg,#6c50e8,#4b39b8);
+    }
+
+    .message-input {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .message-input input {
+      flex: 1;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: white;
+      outline: none;
+    }
+
+    /* MARKET */
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+
+    .product {
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+    }
+
+    .product-img {
+      height: 190px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg,#292936,#101015);
+      font-size: 55px;
+    }
+
+    .product h3 {
+      font-size: 15px;
+      margin: 13px 3px 5px;
+    }
+
+    .price {
+      font-weight: 900;
+      margin: 0 3px 12px;
+    }
+
+    .buy {
+      width: 100%;
+      padding: 11px;
+      border-radius: 11px;
+      background: rgba(124,92,255,.18);
+      color: white;
+    }
+
+    /* WALLET */
+
+    .wallet {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+
+    .balance-card {
+      min-height: 250px;
+      padding: 30px;
+      border-radius: 25px;
+      background:
+        linear-gradient(135deg,rgba(124,92,255,.7),rgba(0,212,255,.25)),
+        #181822;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .balance-card small {
+      color: rgba(255,255,255,.7);
+    }
+
+    .balance {
+      font-size: 45px;
+      font-weight: 900;
+      margin: 20px 0;
+    }
+
+    .money-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .money-actions button {
+      padding: 10px 15px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.13);
+      color: white;
+    }
+
+    .earnings {
+      padding: 25px;
+      border-radius: 25px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+    }
+
+    .earning-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .positive {
+      color: var(--success);
+    }
+
+    /* PROFILE */
+
+    .profile-card {
+      padding: 35px;
+      border-radius: 25px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .big-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 35px;
+      font-weight: 900;
+      background: linear-gradient(135deg,#7c5cff,#00d4ff);
+    }
+
+    .profile-info h1 {
+      font-size: 30px;
+      margin-bottom: 7px;
+    }
+
+    .profile-info p {
+      color: var(--muted);
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 25px;
+      margin-top: 15px;
+    }
+
+    .profile-stats strong {
+      display: block;
+    }
+
+    .profile-stats span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* MOBILE NAV */
+
+    .mobile-nav {
+      display: none;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1100px) {
+      .video-grid {
+        grid-template-columns: repeat(3,1fr);
+      }
+
+      .market-grid {
+        grid-template-columns: repeat(3,1fr);
+      }
+
+      .explore-grid {
+        grid-template-columns: repeat(3,1fr);
+      }
     }
 
     @media (max-width: 800px) {
-      aside {
-        width: 70px;
-        padding: 15px 8px;
-      }
-
-      aside a {
-        text-align: center;
-        font-size: 0;
-      }
-
-      aside a::first-letter {
-        font-size: 20px;
+      .sidebar {
+        display: none;
       }
 
       main {
-        margin-left: 70px;
-        width: calc(100% - 70px);
-        padding: 15px;
+        margin-left: 0;
+        padding: 90px 15px 100px;
+      }
+
+      .topbar {
+        padding: 0 15px;
       }
 
       .search {
-        width: 50%;
-      }
-    }
-
-    @media (max-width: 550px) {
-      header {
-        padding: 0 10px;
+        max-width: none;
       }
 
-      .logo {
+      .top-actions .icon-btn {
+        display: none;
+      }
+
+      .video-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .market-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .explore-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .wallet {
+        grid-template-columns: 1fr;
+      }
+
+      .messages {
+        grid-template-columns: 1fr;
+      }
+
+      .conversation-list {
+        display: none;
+      }
+
+      .mobile-nav {
+        position: fixed;
+        display: flex;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        height: 65px;
+        z-index: 2000;
+        border-radius: 20px;
+        justify-content: space-around;
+        align-items: center;
+        background: rgba(15,15,20,.92);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--line);
+      }
+
+      .mobile-nav button {
+        background: transparent;
+        color: var(--muted);
         font-size: 20px;
       }
 
-      .search {
-        width: 48%;
+      .hero {
+        padding: 28px;
       }
 
-      .search button {
-        padding: 0 12px;
+      .hero h1 {
+        letter-spacing: -2px;
       }
+    }
 
+    @media (max-width: 520px) {
       .video-grid {
         grid-template-columns: 1fr;
       }
 
-      .welcome h1 {
+      .market-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .thumbnail {
+        height: 210px;
+      }
+
+      .profile-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profile-stats {
+        justify-content: center;
+      }
+
+      .logo {
         font-size: 23px;
       }
     }
@@ -273,198 +837,668 @@
 
 <body>
 
-  <header>
+  <!-- TOP BAR -->
+
+  <header class="topbar">
+
     <div class="logo">MINVAK</div>
 
     <div class="search">
-      <input type="text" id="searchInput" placeholder="Search videos...">
-      <button onclick="searchVideos()">🔍</button>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search videos, people, products..."
+      />
+      <span>⌕</span>
     </div>
 
-    <div class="profile">M</div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="showPage('messages')">✉</button>
+      <button class="icon-btn">🔔</button>
+      <div class="avatar">M</div>
+    </div>
+
   </header>
 
-  <div class="layout">
 
-    <aside>
-      <a href="#" class="active">🏠 Home</a>
-      <a href="#">🔥 Trending</a>
-      <a href="#">📺 Subscriptions</a>
-      <a href="#">📚 Library</a>
-      <a href="#">🕘 History</a>
-      <a href="#">👍 Liked Videos</a>
-    </aside>
+  <!-- SIDEBAR -->
 
-    <main>
+  <aside class="sidebar">
 
-      <div class="welcome">
-        <h1>Welcome to Minvak</h1>
-        <p>Watch, discover and enjoy your favorite videos.</p>
-      </div>
+    <button class="nav-item active" onclick="showPage('home', this)">
+      <span class="nav-icon">⌂</span>
+      Home
+    </button>
 
-      <div class="categories">
-        <div class="category selected">All</div>
-        <div class="category">Music</div>
-        <div class="category">Gaming</div>
-        <div class="category">News</div>
-        <div class="category">Technology</div>
-        <div class="category">Entertainment</div>
-        <div class="category">Sports</div>
-      </div>
+    <button class="nav-item" onclick="showPage('explore', this)">
+      <span class="nav-icon">◉</span>
+      Explore
+    </button>
 
-      <div class="video-grid" id="videoGrid">
+    <button class="nav-item" onclick="showPage('messages', this)">
+      <span class="nav-icon">✉</span>
+      Messages
+    </button>
 
-        <div class="video-card" data-title="Amazing Music Video">
-          <div class="thumbnail">
-            🎵
-            <span class="duration">4:32</span>
-          </div>
-          <div class="video-info">
-            <div class="channel-icon">M</div>
-            <div>
-              <div class="video-title">Amazing Music Video</div>
-              <div class="channel">Minvak Music</div>
-              <div class="views">1.2M views • 2 days ago</div>
-            </div>
-          </div>
-        </div>
+    <button class="nav-item" onclick="showPage('market', this)">
+      <span class="nav-icon">🛍</span>
+      Market
+    </button>
 
-        <div class="video-card" data-title="The Future of Technology">
-          <div class="thumbnail">
-            💻
-            <span class="duration">8:15</span>
-          </div>
-          <div class="video-info">
-            <div class="channel-icon">T</div>
-            <div>
-              <div class="video-title">The Future of Technology</div>
-              <div class="channel">Tech World</div>
-              <div class="views">540K views • 5 days ago</div>
-            </div>
-          </div>
-        </div>
+    <div class="sidebar-title">YOUR MINVAK</div>
 
-        <div class="video-card" data-title="Epic Gaming Moments">
-          <div class="thumbnail">
-            🎮
-            <span class="duration">12:47</span>
-          </div>
-          <div class="video-info">
-            <div class="channel-icon">G</div>
-            <div>
-              <div class="video-title">Epic Gaming Moments</div>
-              <div class="channel">Minvak Gaming</div>
-              <div class="views">890K views • 1 week ago</div>
-            </div>
-          </div>
-        </div>
+    <button class="nav-item" onclick="showPage('wallet', this)">
+      <span class="nav-icon">₿</span>
+      Wallet
+    </button>
 
-        <div class="video-card" data-title="Latest News Update">
-          <div class="thumbnail">
-            📰
-            <span class="duration">6:21</span>
-          </div>
-          <div class="video-info">
-            <div class="channel-icon">N</div>
-            <div>
-              <div class="video-title">Latest News Update</div>
-              <div class="channel">Minvak News</div>
-              <div class="views">320K views • 1 day ago</div>
-            </div>
-          </div>
-        </div>
+    <button class="nav-item">
+      <span class="nav-icon">♡</span>
+      Following
+    </button>
 
-        <div class="video-card" data-title="Best Football Moments">
-          <div class="thumbnail">
-            ⚽
-            <span class="duration">10:05</span>
-          </div>
-          <div class="video-info">
-            <div class="channel-icon">S</div>
-            <div>
-              <div class="video-title">Best Football Moments</div>
-              <div class="channel">Sports Central</div>
-              <div class="views">760K views • 3 days ago</div>
-            </div>
-          </div>
-        </div>
+    <button class="nav-item" onclick="showPage('profile', this)">
+      <span class="nav-icon">◎</span>
+      Profile
+    </button>
 
-        <div class="video-card" data-title="How to Build Your Channel">
-          <div class="thumbnail">
-            🎥
-            <span class="duration">15:40</span>
+    <button class="nav-item">
+      <span class="nav-icon">⚙</span>
+      Settings
+    </button>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+
+  <main>
+
+    <!-- HOME -->
+
+    <section id="home" class="page active">
+
+      <div class="hero">
+
+        <div class="hero-content">
+
+          <div class="hero-badge">
+            THE NEXT GENERATION SOCIAL PLATFORM
           </div>
-          <div class="video-info">
-            <div class="channel-icon">M</div>
-            <div>
-              <div class="video-title">How to Build Your Channel</div>
-              <div class="channel">Minvak Creators</div>
-              <div class="views">210K views • 4 days ago</div>
-            </div>
+
+          <h1>
+            Everything you love.<br />
+            <span>In one place.</span>
+          </h1>
+
+          <p>
+            Watch. Create. Connect. Chat. Shop. Earn.
+            Minvak brings entertainment, community, communication
+            and digital commerce together in one beautiful experience.
+          </p>
+
+          <div class="hero-buttons">
+            <button class="primary" onclick="alert('Creator studio coming next!')">
+              + Create
+            </button>
+
+            <button class="secondary" onclick="showPage('explore')">
+              Explore Minvak
+            </button>
           </div>
+
         </div>
 
       </div>
-    </main>
-  </div>
+
+
+      <!-- SHORT VIDEOS -->
+
+      <div class="section">
+
+        <div class="section-head">
+          <h2>⚡ Minvak Shorts</h2>
+          <span>Swipe through what's trending</span>
+        </div>
+
+        <div class="shorts">
+
+          <div class="short-card">
+            <div class="short-content">🎸</div>
+            <div class="short-label">Amazing performance</div>
+          </div>
+
+          <div class="short-card">
+            <div class="short-content">🌍</div>
+            <div class="short-label">The world in 30 seconds</div>
+          </div>
+
+          <div class="short-card">
+            <div class="short-content">😂</div>
+            <div class="short-label">You won't believe this</div>
+          </div>
+
+          <div class="short-card">
+            <div class="short-content">🚀</div>
+            <div class="short-label">Future technology</div>
+          </div>
+
+          <div class="short-card">
+            <div class="short-content">🏆</div>
+            <div class="short-label">Best moments</div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- VIDEOS -->
+
+      <div class="section">
+
+        <div class="section-head">
+          <h2>Recommended for you</h2>
+          <span>Powered by Minvak</span>
+        </div>
+
+        <div class="video-grid">
+
+          <article class="video-card">
+            <div class="thumbnail one">
+              ▶
+              <span class="duration">12:45</span>
+            </div>
+
+            <div class="video-info">
+              <div class="video-title">
+                The future of technology is closer than you think
+              </div>
+              <div class="creator">@FutureWorld</div>
+
+              <div class="stats">
+                <span>1.2M views</span>
+                <span>2h ago</span>
+              </div>
+            </div>
+          </article>
+
+
+          <article class="video-card">
+            <div class="thumbnail two">
+              ▶
+              <span class="duration">08:32</span>
+            </div>
+
+            <div class="video-info">
+              <div class="video-title">
+                How creators are changing the internet
+              </div>
+              <div class="creator">@CreatorLab</div>
+
+              <div class="stats">
+                <span>845K views</span>
+                <span>4h ago</span>
+              </div>
+            </div>
+          </article>
+
+
+          <article class="video-card">
+            <div class="thumbnail three">
+              ▶
+              <span class="duration">18:21</span>
+            </div>
+
+            <div class="video-info">
+              <div class="video-title">
+                The story nobody told you
+              </div>
+              <div class="creator">@Visionary</div>
+
+              <div class="stats">
+                <span>642K views</span>
+                <span>5h ago</span>
+              </div>
+            </div>
+          </article>
+
+
+          <article class="video-card">
+            <div class="thumbnail four">
+              ▶
+              <span class="duration">22:09</span>
+            </div>
+
+            <div class="video-info">
+              <div class="video-title">
+                Building something extraordinary
+              </div>
+              <div class="creator">@BuildWithMe</div>
+
+              <div class="stats">
+                <span>421K views</span>
+                <span>7h ago</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- EXPLORE -->
+
+    <section id="explore" class="page">
+
+      <div class="section-head">
+        <h2>Explore Minvak</h2>
+        <span>Find something new</span>
+      </div>
+
+      <div class="explore-grid">
+
+        <div class="category">
+          <div class="category-icon">🎵</div>
+          <strong>Music</strong>
+          <p>Millions of sounds</p>
+        </div>
+
+        <div class="category">
+          <div class="category-icon">🎮</div>
+          <strong>Gaming</strong>
+          <p>Play and watch</p>
+        </div>
+
+        <div class="category">
+          <div class="category-icon">💡</div>
+          <strong>Education</strong>
+          <p>Learn anything</p>
+        </div>
+
+        <div class="category">
+          <div class="category-icon">😂</div>
+          <strong>Comedy</strong>
+          <p>Laugh together</p>
+        </div>
+
+        <div class="category">
+          <div class="category-icon">🏆</div>
+          <strong>Sports</strong>
+          <p>Live the moment</p>
+        </div>
+
+        <div class="category">
+          <div class="category-icon">🚀</div>
+          <strong>Technology</strong>
+          <p>What's next?</p>
+        </div>
+
+        <div class="category">
+          <div class="category-icon">🎨</div>
+          <strong>Creative</strong>
+          <p>Creators everywhere</p>
+        </div>
+
+        <div class="category">
+          <div class="category-icon">🌍</div>
+          <strong>Travel</strong>
+          <p>See the world</p>
+        </div>
+
+        <div class="category">
+          <div class="category-icon">🍔</div>
+          <strong>Food</strong>
+          <p>Taste something new</p>
+        </div>
+
+        <div class="category">
+          <div class="category-icon">💼</div>
+          <strong>Business</strong>
+          <p>Build your future</p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MESSAGES -->
+
+    <section id="messages" class="page">
+
+      <div class="section-head">
+        <h2>Messages</h2>
+        <span>Talk to your people</span>
+      </div>
+
+      <div class="messages">
+
+        <div class="conversation-list">
+
+          <div class="conversation">
+            <div class="avatar">A</div>
+            <div>
+              <strong>Alex</strong>
+              <div class="creator">That video was amazing!</div>
+            </div>
+          </div>
+
+          <div class="conversation">
+            <div class="avatar">J</div>
+            <div>
+              <strong>Jay</strong>
+              <div class="creator">See you tomorrow.</div>
+            </div>
+          </div>
+
+          <div class="conversation">
+            <div class="avatar">S</div>
+            <div>
+              <strong>Sara</strong>
+              <div class="creator">🔥🔥🔥</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="message-area">
+
+          <div class="message-bubble">
+            Hey! Did you see the new Minvak update?
+          </div>
+
+          <div class="message-bubble mine">
+            Yes! This thing is going to be huge.
+          </div>
+
+          <div class="message-bubble">
+            Exactly. Everything in one place.
+          </div>
+
+          <div class="message-input">
+            <input
+              id="messageInput"
+              placeholder="Write a message..."
+            />
+
+            <button
+              class="primary"
+              onclick="sendMessage()"
+            >
+              Send
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MARKET -->
+
+    <section id="market" class="page">
+
+      <div class="section-head">
+        <h2>Minvak Market</h2>
+        <span>Discover and buy</span>
+      </div>
+
+      <div class="market-grid">
+
+        <div class="product">
+          <div class="product-img">🎧</div>
+          <h3>Wireless Headphones</h3>
+          <div class="price">$89.00</div>
+          <button class="buy" onclick="buyProduct('Wireless Headphones')">
+            Add to cart
+          </button>
+        </div>
+
+        <div class="product">
+          <div class="product-img">⌚</div>
+          <h3>Smart Watch</h3>
+          <div class="price">$129.00</div>
+          <button class="buy" onclick="buyProduct('Smart Watch')">
+            Add to cart
+          </button>
+        </div>
+
+        <div class="product">
+          <div class="product-img">📷</div>
+          <h3>Creator Camera</h3>
+          <div class="price">$499.00</div>
+          <button class="buy" onclick="buyProduct('Creator Camera')">
+            Add to cart
+          </button>
+        </div>
+
+        <div class="product">
+          <div class="product-img">🎮</div>
+          <h3>Gaming Controller</h3>
+          <div class="price">$69.00</div>
+          <button class="buy" onclick="buyProduct('Gaming Controller')">
+            Add to cart
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- WALLET -->
+
+    <section id="wallet" class="page">
+
+      <div class="section-head">
+        <h2>Minvak Wallet</h2>
+        <span>Your creator economy</span>
+      </div>
+
+      <div class="wallet">
+
+        <div class="balance-card">
+
+          <small>AVAILABLE BALANCE</small>
+
+          <div class="balance">$2,840.50</div>
+
+          <div class="money-actions">
+            <button onclick="alert('Deposit system coming next.')">
+              + Add money
+            </button>
+
+            <button onclick="alert('Withdrawal system coming next.')">
+              Withdraw
+            </button>
+          </div>
+
+        </div>
+
+
+        <div class="earnings">
+
+          <h3>Recent earnings</h3>
+
+          <div class="earning-row">
+            <span>Video revenue</span>
+            <strong class="positive">+$420</strong>
+          </div>
+
+          <div class="earning-row">
+            <span>Creator tips</span>
+            <strong class="positive">+$180</strong>
+          </div>
+
+          <div class="earning-row">
+            <span>Market sales</span>
+            <strong class="positive">+$95</strong>
+          </div>
+
+          <div class="earning-row">
+            <span>Subscriptions</span>
+            <strong class="positive">+$73</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROFILE -->
+
+    <section id="profile" class="page">
+
+      <div class="profile-card">
+
+        <div class="big-avatar">M</div>
+
+        <div class="profile-info">
+
+          <h1>Minvak Creator</h1>
+
+          <p>@minvakcreator</p>
+
+          <div class="profile-stats">
+
+            <div>
+              <strong>12.4K</strong>
+              <span>Followers</span>
+            </div>
+
+            <div>
+              <strong>348</strong>
+              <span>Following</span>
+            </div>
+
+            <div>
+              <strong>2.8M</strong>
+              <span>Likes</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- MOBILE NAV -->
+
+  <nav class="mobile-nav">
+
+    <button onclick="showPage('home')">⌂</button>
+
+    <button onclick="showPage('explore')">◉</button>
+
+    <button onclick="alert('Create video coming next!')">＋</button>
+
+    <button onclick="showPage('messages')">✉</button>
+
+    <button onclick="showPage('profile')">◎</button>
+
+  </nav>
+
 
   <script>
-    function searchVideos() {
-      const search = document
-        .getElementById("searchInput")
-        .value
-        .toLowerCase();
 
-      const videos = document.querySelectorAll(".video-card");
+    function showPage(pageId, clickedButton) {
 
-      videos.forEach(video => {
-        const title = video.dataset.title.toLowerCase();
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
 
-        if (title.includes(search)) {
-          video.style.display = "block";
-        } else {
-          video.style.display = "none";
-        }
+      const page = document.getElementById(pageId);
+
+      if (page) {
+        page.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-item').forEach(button => {
+        button.classList.remove('active');
+      });
+
+      if (clickedButton) {
+        clickedButton.classList.add('active');
+      }
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
       });
     }
 
+
+    function sendMessage() {
+
+      const input = document.getElementById("messageInput");
+
+      if (!input.value.trim()) {
+        return;
+      }
+
+      const area = document.querySelector(".message-area");
+
+      const bubble = document.createElement("div");
+
+      bubble.className = "message-bubble mine";
+
+      bubble.textContent = input.value;
+
+      area.insertBefore(
+        bubble,
+        document.querySelector(".message-input")
+      );
+
+      input.value = "";
+
+      bubble.scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+
+    function buyProduct(product) {
+
+      alert(
+        product +
+        " has been added to your Minvak cart."
+      );
+
+    }
+
+
     document
       .getElementById("searchInput")
-      .addEventListener("keyup", function(event) {
+      .addEventListener("keydown", function(event) {
+
         if (event.key === "Enter") {
-          searchVideos();
+
+          const query = this.value.trim();
+
+          if (!query) return;
+
+          alert(
+            "Minvak search for: " + query
+          );
+
         }
+
       });
 
-    document.querySelectorAll(".category").forEach(category => {
-      category.addEventListener("click", function() {
-        document
-          .querySelectorAll(".category")
-          .forEach(item => item.classList.remove("selected"));
-
-        this.classList.add("selected");
-      });
-    });
   </script>
 
 </body>
 </html>
-<script>
-  function showMessage(page) {
-    alert("Minvak " + page + " is coming soon!");
-  }
-
-  document.querySelectorAll("aside a").forEach(link => {
-    link.addEventListener("click", function(event) {
-      event.preventDefault();
-
-      const name = this.textContent.trim();
-
-      if (name.includes("Home")) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        showMessage(name);
-      }
-    });
-  });
-</script>
